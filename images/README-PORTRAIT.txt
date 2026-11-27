@@ -1,0 +1,1 @@
+Place your official studio portrait photo here as portrait.jpg, then replace the KP monogram card in public/index.html with <img src="./images/portrait.jpg" alt="Kapuganti Prasad" class="w-full h-full object-cover rounded-xl" />.
