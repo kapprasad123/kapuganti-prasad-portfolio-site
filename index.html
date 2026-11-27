@@ -812,7 +812,7 @@
 
   <!-- ==================== CERTIFICATE LIGHTBOX MODAL ==================== -->
   <div id="cert-modal" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/85 backdrop-blur-md">
-    <div class="glass-card rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 relative border-gold-500/40">
+    <div id="cert-modal-panel" class="glass-card rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative border-gold-500/40">
       <button id="close-cert-modal" type="button" aria-label="Close modal" class="absolute top-4 right-4 p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
@@ -1033,16 +1033,33 @@
         ]
       },
       {
-        id: 'msc-bsc',
+        id: 'msc-aquaculture',
         category: 'academic',
-        title: 'M.Sc. Aquaculture & B.Sc. Industrial Fish and Fisheries',
-        institution: 'University of Madras (1999) & Nagarjuna University (1997)',
-        date: '1997 & 1999',
-        accreditation: 'First Class (B.Sc. Part II) • Attested Originals',
-        summary: 'Core scientific degrees in Aquaculture, Zoology, Chemistry, and Fisheries forming the foundation of 25+ years of science teaching.',
+        fileUrl: './certificates/degrees/msc-aquaculture.pdf',
+        fileType: 'pdf',
+        title: 'Master of Science in Aquaculture',
+        institution: 'University of Madras',
+        date: '1999',
+        accreditation: 'Faculty of Science • First Class',
+        summary: 'Postgraduate Master of Science degree in Aquaculture awarded in First Class by the Faculty of Science, University of Madras.',
         details: [
-          'M.Sc. in Aquaculture — University of Madras, Chennai, Tamil Nadu, India (1999).',
-          'B.Sc. in Industrial Fish & Fisheries (Zoology, Chemistry, Fisheries — First Class, Part II) — Andhra Loyola Autonomous College, Vijayawada, Nagarjuna University (April 1997).'
+          'Qualification: Master of Science in Aquaculture.',
+          'Institution: University of Madras, Chennai, Tamil Nadu, India.',
+          'Faculty: Faculty of Science • Year: 1999 • Classification: First Class.',
+          'Redacted official degree certificate available below for direct preview and download.'
+        ]
+      },
+      {
+        id: 'bsc-fisheries',
+        category: 'academic',
+        title: 'B.Sc. in Industrial Fish & Fisheries',
+        institution: 'Nagarjuna University • Andhra Loyola Autonomous College',
+        date: 'April 1997',
+        accreditation: 'First Class (Part II) • Attested Original',
+        summary: 'Faculty of Natural Sciences undergraduate degree in Zoology, Chemistry, and Fisheries awarded First Class.',
+        details: [
+          'B.Sc. in Industrial Fish & Fisheries (Zoology, Chemistry, Fisheries — First Class, Part II).',
+          'Andhra Loyola Autonomous College, Vijayawada, Nagarjuna University (April 1997).'
         ]
       }
     ];
@@ -1183,18 +1200,28 @@
           <div>
             <div class="flex items-center justify-between gap-2 mb-4">
               <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-gold-500/15 text-gold-300 border border-gold-500/30">${cert.date}</span>
-              <span class="text-[11px] text-ocean-400 font-medium">Verified</span>
+              ${cert.fileUrl
+                ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-ocean-500/15 text-ocean-300 border border-ocean-400/30"><i data-lucide="file-check" class="w-3 h-3"></i>PDF Attached</span>`
+                : `<span class="text-[11px] text-ocean-400 font-medium">Verified</span>`
+              }
             </div>
             <h3 class="font-display text-lg font-bold text-white mb-1.5 group-hover:text-gold-300 transition">${cert.title}</h3>
             <p class="text-xs font-semibold text-gold-400/90 mb-3">${cert.institution}</p>
             <p class="text-sm text-slate-300 leading-relaxed mb-4">${cert.summary}</p>
           </div>
-          <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-2">
-            <span class="text-[11px] text-slate-400 truncate">${cert.accreditation}</span>
-            <button type="button" data-open-cert="${cert.id}" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-gold-500/15 hover:bg-gold-500 text-gold-300 hover:text-navy-950 text-xs font-semibold border border-gold-500/35 transition shrink-0">
-              <i data-lucide="eye" class="w-3.5 h-3.5"></i>
-              Inspect
-            </button>
+          <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] text-slate-400 truncate max-w-[55%]">${cert.accreditation}</span>
+            <div class="flex items-center gap-2 shrink-0">
+              ${cert.fileUrl ? `
+                <a href="${cert.fileUrl}" download class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 text-ocean-300 hover:text-white text-xs font-medium border border-white/15 transition" title="Download PDF">
+                  <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                </a>
+              ` : ''}
+              <button type="button" data-open-cert="${cert.id}" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-gold-500/15 hover:bg-gold-500 text-gold-300 hover:text-navy-950 text-xs font-semibold border border-gold-500/35 transition">
+                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                ${cert.fileUrl ? 'Preview PDF' : 'Inspect'}
+              </button>
+            </div>
           </div>
         </article>
       `).join('');
@@ -1242,14 +1269,19 @@
           </div>
         ` : `
           <div class="mt-5">
-            <div class="flex items-center justify-between mb-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
               <h4 class="text-xs uppercase tracking-widest text-gold-400 font-semibold">Redacted Document Preview (PDF)</h4>
-              <a href="${cert.fileUrl}" target="_blank" rel="noopener noreferrer" download class="text-xs text-ocean-400 hover:text-gold-300 font-medium inline-flex items-center gap-1">
-                <i data-lucide="file-down" class="w-3.5 h-3.5"></i> Open / Download PDF
-              </a>
+              <div class="flex items-center gap-3">
+                <a href="${cert.fileUrl}" target="_blank" rel="noopener noreferrer" class="text-xs text-ocean-400 hover:text-gold-300 font-medium inline-flex items-center gap-1">
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Open Full PDF
+                </a>
+                <a href="${cert.fileUrl}" download class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gold-500 text-navy-950 text-xs font-semibold hover:bg-gold-400 transition">
+                  <i data-lucide="file-down" class="w-3.5 h-3.5"></i> Download PDF
+                </a>
+              </div>
             </div>
-            <div class="rounded-xl overflow-hidden border border-gold-500/30 bg-navy-950 h-80">
-              <iframe src="${cert.fileUrl}#toolbar=0" title="${cert.title}" class="w-full h-full border-0"></iframe>
+            <div class="rounded-xl overflow-hidden border border-gold-500/30 bg-navy-950 h-[60vh] min-h-[400px]">
+              <iframe src="${cert.fileUrl}#view=FitH" title="${cert.title}" class="w-full h-full border-0"></iframe>
             </div>
           </div>
         `
