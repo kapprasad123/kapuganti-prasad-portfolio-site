@@ -140,9 +140,9 @@
         </a>
 
         <!-- Desktop Navigation -->
-        <nav aria-label="Primary Navigation" class="hidden xl:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <nav aria-label="Primary Navigation" class="hidden xl:flex items-center gap-5 text-sm font-medium text-slate-300">
           <a href="#about" class="nav-link hover:text-gold-400 transition">About</a>
-          <a href="#experience" class="nav-link hover:text-gold-400 transition">Experience</a>
+          <a href="#experience" class="nav-link hover:text-gold-400 transition whitespace-nowrap">Professional Experience</a>
           <a href="#education" class="nav-link hover:text-gold-400 transition">Education</a>
           <a href="#certifications" class="nav-link hover:text-gold-400 transition">Certifications</a>
           <a href="#portfolio" class="nav-link hover:text-gold-400 transition">Portfolio</a>
@@ -163,7 +163,7 @@
       <div class="grid grid-cols-2 gap-3 text-sm font-medium text-slate-200">
         <a href="#home" class="mobile-nav-link py-2 hover:text-gold-400">Home</a>
         <a href="#about" class="mobile-nav-link py-2 hover:text-gold-400">About Me</a>
-        <a href="#experience" class="mobile-nav-link py-2 hover:text-gold-400">Experience</a>
+        <a href="#experience" class="mobile-nav-link py-2 hover:text-gold-400">Professional Experience</a>
         <a href="#education" class="mobile-nav-link py-2 hover:text-gold-400">Education</a>
         <a href="#certifications" class="mobile-nav-link py-2 hover:text-gold-400">Certifications</a>
         <a href="#portfolio" class="mobile-nav-link py-2 hover:text-gold-400">Teaching Portfolio</a>
@@ -340,9 +340,9 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
         <div>
-          <p class="text-xs uppercase tracking-[0.24em] text-gold-400 font-semibold mb-3">Career Journey</p>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Professional Experience</h2>
-          <p class="text-slate-400 mt-2 max-w-2xl">Verified employment timeline spanning international secondary schools in the Maldives, college lecturing, and field fisheries development in India.</p>
+          <p class="text-xs uppercase tracking-[0.24em] text-gold-400 font-semibold mb-3">Career Journey &amp; Service Letters</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Professional Teaching Experience</h2>
+          <p class="text-slate-400 mt-2 max-w-2xl">Verified institutional experience letters and full employment timeline spanning international secondary schools in the Maldives, college lecturing, and field fisheries development in India.</p>
         </div>
 
         <!-- Region Filter Controls -->
@@ -350,6 +350,20 @@
           <button type="button" data-exp-filter="all" class="exp-filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-gold-500 text-navy-950 transition">All Roles (6)</button>
           <button type="button" data-exp-filter="maldives" class="exp-filter-btn px-4 py-2 rounded-full text-sm font-medium bg-navy-800 text-slate-300 hover:text-white border border-white/10 transition">Maldives (3)</button>
           <button type="button" data-exp-filter="india" class="exp-filter-btn px-4 py-2 rounded-full text-sm font-medium bg-navy-800 text-slate-300 hover:text-white border border-white/10 transition">India (3)</button>
+        </div>
+      </div>
+
+      <!-- Verified Institutional Experience Letters -->
+      <div class="mb-14">
+        <div class="flex items-center justify-between gap-4 mb-5">
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-white flex items-center gap-2.5">
+            <i data-lucide="file-badge" class="w-5 h-5 text-gold-400"></i>
+            Verified Experience Letters
+          </h3>
+          <span class="text-xs text-slate-400 hidden sm:inline">Redacted official PDFs available for preview &amp; download</span>
+        </div>
+        <div id="experience-letters-grid" class="grid md:grid-cols-2 gap-6">
+          <!-- Rendered by JS -->
         </div>
       </div>
 
@@ -465,7 +479,7 @@
           <button type="button" data-cert-filter="all" class="cert-filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-gold-500 text-navy-950 transition">All</button>
           <button type="button" data-cert-filter="pedagogy" class="cert-filter-btn px-4 py-2 rounded-full text-sm font-medium bg-navy-800 text-slate-300 hover:text-white border border-white/10 transition">Teaching &amp; AI</button>
           <button type="button" data-cert-filter="academic" class="cert-filter-btn px-4 py-2 rounded-full text-sm font-medium bg-navy-800 text-slate-300 hover:text-white border border-white/10 transition">Degrees</button>
-          <button type="button" data-cert-filter="service" class="cert-filter-btn px-4 py-2 rounded-full text-sm font-medium bg-navy-800 text-slate-300 hover:text-white border border-white/10 transition">Language &amp; Service</button>
+          <button type="button" data-cert-filter="service" class="cert-filter-btn px-4 py-2 rounded-full text-sm font-medium bg-navy-800 text-slate-300 hover:text-white border border-white/10 transition">Language</button>
         </div>
       </div>
 
@@ -792,7 +806,7 @@
         <div class="flex flex-wrap justify-center gap-5 text-xs text-slate-400">
           <a href="#home" class="hover:text-gold-400 transition">Home</a>
           <a href="#about" class="hover:text-gold-400 transition">About</a>
-          <a href="#experience" class="hover:text-gold-400 transition">Experience</a>
+          <a href="#experience" class="hover:text-gold-400 transition">Professional Experience</a>
           <a href="#certifications" class="hover:text-gold-400 transition">Certifications</a>
           <a href="#portfolio" class="hover:text-gold-400 transition">Portfolio</a>
           <a href="#contact" class="hover:text-gold-400 transition">Contact</a>
@@ -1018,26 +1032,6 @@
         ]
       },
       {
-        id: 'kamadhoo-exp',
-        category: 'service',
-        fileUrl: './certificates/experience-letters/kamadhoo-school-experience.pdf',
-        fileType: 'pdf',
-        title: 'Experience Letter — Secondary English Teacher',
-        institution: 'Kamadhoo School, Maldives',
-        date: '14 June 2026',
-        accreditation: '15 Nov 2023 – 20 Sep 2024 • Signed by Principal George Thomas',
-        summary: 'Official employment verification from Kamadhoo School, Maldives (15 November 2023 – 20 September 2024) covering lesson planning, assessment, resource preparation, student support, and school collaboration.',
-        details: [
-          'Institution: Kamadhoo School, Maldives • Position: Secondary English Teacher.',
-          'Employment Period: 15 November 2023 – 20 September 2024 • Letter Issued: 14 June 2026.',
-          'English language lesson planning and delivery.',
-          'Assessment and student progress monitoring.',
-          'Learning resource preparation.',
-          'Student feedback and individual support.',
-          'Professional collaboration and school activities.'
-        ]
-      },
-      {
         id: 'pgdelt',
         category: 'academic',
         fileUrl: './certificates/diplomas/pgdelt.pdf',
@@ -1087,6 +1081,48 @@
           'Faculty: Faculty of Natural Sciences • Examination completed: 1997.',
           'Classification: First Class (Part II: Zoology, Chemistry, Fisheries).',
           'Redacted official degree certificate available below for direct preview and download.'
+        ]
+      }
+    ];
+
+    const EXPERIENCE_LETTERS = [
+      {
+        id: 'maavashu-exp',
+        fileUrl: './certificates/experience-letters/maavashu-school-experience.pdf',
+        fileType: 'pdf',
+        title: 'O Level Fisheries Science Teacher',
+        institution: 'Maavashu School, Laamu Maavah, Maldives',
+        employment: '24 April 2001 – 30 September 2019',
+        subjects: 'Fisheries Science, Marine Science and Biology',
+        date: '20 August 2023',
+        accreditation: '24 Apr 2001 – 30 Sep 2019 • Letter Issued 20 August 2023',
+        summary: 'Over 18 years of dedicated secondary science instruction at Maavashu School teaching Fisheries Science, Marine Science, and Biology.',
+        details: [
+          'Teaching Fisheries Science, Marine Science and Biology',
+          'Planning lessons and using audio-visual presentations',
+          'Setting and correcting homework and tests',
+          'Monitoring student progress',
+          'Providing additional learning support',
+          'Participating in staff meetings and teacher training'
+        ]
+      },
+      {
+        id: 'kamadhoo-exp',
+        fileUrl: './certificates/experience-letters/kamadhoo-school-experience.pdf',
+        fileType: 'pdf',
+        title: 'Secondary English Teacher',
+        institution: 'Kamadhoo School, Maldives',
+        employment: '15 November 2023 – 20 September 2024',
+        subjects: 'Secondary English (National Curriculum)',
+        date: '14 June 2026',
+        accreditation: '15 Nov 2023 – 20 Sep 2024 • Letter Issued 14 June 2026',
+        summary: 'Official employment verification from Kamadhoo School, Maldives confirming National Curriculum Secondary English instruction and student mentoring.',
+        details: [
+          'English language lesson planning and delivery',
+          'Assessment and student progress monitoring',
+          'Learning resource preparation',
+          'Student feedback and individual support',
+          'Professional collaboration and school activities'
         ]
       }
     ];
@@ -1219,6 +1255,46 @@
       if (window.lucide) lucide.createIcons();
     }
 
+    function renderExperienceLetters() {
+      const grid = document.getElementById('experience-letters-grid');
+      if (!grid) return;
+      grid.innerHTML = EXPERIENCE_LETTERS.map(item => `
+        <article class="glass-card rounded-2xl p-6 flex flex-col justify-between group">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-gold-500/15 text-gold-300 border border-gold-500/30">Letter: ${item.date}</span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-ocean-500/15 text-ocean-300 border border-ocean-400/30"><i data-lucide="file-check" class="w-3 h-3"></i>PDF Attached</span>
+            </div>
+            <h4 class="font-display text-xl font-bold text-white mb-1 group-hover:text-gold-300 transition">${item.title}</h4>
+            <p class="text-sm font-semibold text-gold-400 mb-1">${item.institution}</p>
+            <div class="text-xs text-ocean-400 font-medium mb-3">Employment: ${item.employment}</div>
+            ${item.subjects ? `<p class="text-xs text-slate-300 mb-3"><strong class="text-white">Subjects:</strong> ${item.subjects}</p>` : ''}
+            <ul class="space-y-1.5 text-xs sm:text-sm text-slate-300 mb-5">
+              ${item.details.map(d => `<li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gold-400 mt-1.5 shrink-0"></span><span>${d}</span></li>`).join('')}
+            </ul>
+          </div>
+          <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] text-slate-400">Redacted Official Service Letter</span>
+            <div class="flex items-center gap-2 shrink-0">
+              <a href="${item.fileUrl}" download class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 text-ocean-300 hover:text-white text-xs font-medium border border-white/15 transition" title="Download PDF">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                Download
+              </a>
+              <button type="button" data-open-cert="${item.id}" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-gold-500/15 hover:bg-gold-500 text-gold-300 hover:text-navy-950 text-xs font-semibold border border-gold-500/35 transition">
+                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                Preview PDF
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('[data-open-cert]').forEach(btn => {
+        btn.addEventListener('click', () => openCertModal(btn.dataset.openCert));
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
     function renderCertificates(filter = 'all') {
       const grid = document.getElementById('cert-grid');
       const items = filter === 'all' ? CERTIFICATES : CERTIFICATES.filter(c => c.category === filter);
@@ -1260,7 +1336,7 @@
     }
 
     function openCertModal(certId) {
-      const cert = CERTIFICATES.find(c => c.id === certId);
+      const cert = CERTIFICATES.find(c => c.id === certId) || EXPERIENCE_LETTERS.find(e => e.id === certId);
       if (!cert) return;
       const modal = document.getElementById('cert-modal');
       const body = document.getElementById('cert-modal-body');
@@ -1488,6 +1564,7 @@
 
     /* ==================== INITIALIZATION ==================== */
     document.addEventListener('DOMContentLoaded', () => {
+      renderExperienceLetters();
       renderTimeline('all');
       renderCertificates('all');
       renderPortfolio('all');
